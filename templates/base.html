@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Voting System</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="{{ url_for('static', filename='w3.css') }}">
+</head>
+<body class="w3-light-grey">
+
+<div class="w3-bar w3-blue">
+	<a href="{{ url_for('home') }}" class="w3-bar-item w3-button">Home</a>
+	<a href="{{ url_for('positions_page') }}" class="w3-bar-item w3-button">Positions</a>
+	<a href="" class="w3-bar-item w3-button">Candidates</a>
+	<a href="{{ url_for('voters_page') }}" class="w3-bar-item w3-button">Voters</a>
+	<a href="" class="w3-bar-item w3-button w3-right">Voter Login</a>
+</div>
+
+<div class="w3-container w3-margin-top">
+	{% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Manage Positions</h2>
+<div class="w3-half w3-padding">
+<form class="w3-card w3-padding w3-white" method="POST" action="/positions/add">
+	<label>Id</label>
+	<input class="w3-input" type="number" name="posID" required>
+	
+	<label>Name</label>
+	<input class="w3-input" name="posName" required>
+	
+	<label>Slot</label>
+	<input class="w3-input" type="number" name="numOfPositions" required>
+	
+	<label>Id</label>
+	<select class="w3-input" name="posStat">
+		<option>open</option>
+		<option>close</option>
+	</select>
+	
+	<button class="w3-button w3-margin-top w3-green">Add Position</button>
+</form>
+</div>
+
+<div class="w3-half w3-padding">
+<table class="w3-table-all">
+	<tr>
+		<th>ID</th>
+		<th>Name</th>
+		<th>Slot</th>
+		<th>Status</th>
+		<th>Action</th>
+	</tr>
+	{% for p in positions %}
+	<tr>
+		<td>{{ p.posID }}</td>
+		<td>{{ p.posName }}</td>
+		<td>{{ p.numOfPositions }}</td>
+		<td>{{ p.posStat }}</td>
+		<td>
+			<button type="button" class="w3-button w3-small w3-amber" onclick="showUpdateForm('{{p.posID}}', '{{p.posName}}', '{{p.numOfPositions}}', '{{ p.posStat }}')">Update</button>
+			<a class="w3-button w3-small w3-red" href="/positions/delete/{{p.posID}}">Delete</a>
+		</td>
+	</tr>
+	{% endfor %}
+</table>
+<div id="updateForm" class="w3-card w3-padding w3-margin-top w3-white w3-animate-bottom" style="display:none;">
+	<h1>Update Position</h1>
+	<form method="POST" id="updateFormAction">
+		<label>Name</label>
+		<input class="w3-input" name="posName" id="u-posName" required>
+		
+		<label>Slot</label>
+		<input class="w3-input" type="number" name="numOfPositions" id="u-numOfPositions" required>
+		
+		<label>Id</label>
+		<select class="w3-input" name="posStat"id="u-posStat">
+			<option>open</option>
+			<option>close</option>
+		</select>
+		
+		<button class="w3-button w3-small w3-green">Save Changes</button>
+		<button type="button" class="w3-button w3-small w3-grey" onclick="hideUpdateForm()">Cancel</button>
+	</form>
+</div>
+</div>
+
+<script>
+function showUpdateForm(id, name, num, stat) {
+	document.getElementById("updateForm").style.display = "block";
+	
+	document.getElementById("u-posName").value = name;
+	document.getElementById("u-numOfPositions").value = num;
+	document.getElementById("u-posStat").value = stat;
+	
+	document.getElementById("updateFormAction").action = "/positions/update/" + id;
+}
+
+function hideUpdateForm() {
+	document.getElementById("updateForm").style.display = "none";
+}
+</script>
+{% endblock %}
